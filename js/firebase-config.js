@@ -12,33 +12,15 @@
 // Once the config is filled in, rankings are shared across all devices in real time.
 // Until then, the app falls back to localStorage (device-only rankings).
 
-// const firebaseConfig = {
-
-//   apiKey: "AIzaSyBSOFOqyczHOcybQ7VBADd7Qq3FHhiTRJ0",
-
-//   authDomain: "mie286.firebaseapp.com",
-
-//   projectId: "mie286",
-
-//   storageBucket: "mie286.firebasestorage.app",
-
-//   messagingSenderId: "690854606228",
-
-//   appId: "1:690854606228:web:f6d52c845391534d260b81",
-
-//   measurementId: "G-ZRTF1759MQ"
-
-// };
-
 
 const FIREBASE_CONFIG = {
-  apiKey:            'AIzaSyBSOFOqyczHOcybQ7VBADd7Qq3FHhiTRJ0',
+  apiKey:            '',
   authDomain:        'mie286.firebaseapp.com',
-  projectId:         'mie286',
-  storageBucket:     'mie286.firebasestorage.app',
-  messagingSenderId: '690854606228',
-  appId:             '1:690854606228:web:f6d52c845391534d260b81',
-  measurementId:     'G-ZRTF1759MQ',
+  projectId:         '',
+  storageBucket:     '',
+  messagingSenderId: '',
+  appId:             '',
+  measurementId:     '',
 };
 
 // ── INITIALISE ─────────────────────────────────────────────────────────
