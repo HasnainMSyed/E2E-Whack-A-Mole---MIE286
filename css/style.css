@@ -1,0 +1,344 @@
+/* ── RESET & BASE ──────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+  background: #000;
+}
+
+/* ── SCREENS ───────────────────────────────────────────────────────── */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+  padding: 24px 20px 32px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ── HOME SCREEN ───────────────────────────────────────────────────── */
+#home-screen {
+  background: #000;
+  color: #fff;
+  gap: 14px;
+  position: relative;
+  /* flex-start + auto top-margin on first child centres content on tall screens
+     while still allowing scroll on short ones — avoids the white-gap problem
+     that justify-content:center + overflow-y:auto causes on some browsers */
+  justify-content: flex-start;
+  padding-top: 60px;
+  padding-bottom: 32px;
+}
+
+/* ── TEST-THEMES CORNER CHECKBOX ───────────────────────────────────── */
+#test-corner {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+.test-corner-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #888;
+  cursor: pointer;
+  user-select: none;
+}
+
+.test-corner-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: #27ae60;
+}
+
+/* ── EXPERIMENT INFO ────────────────────────────────────────────────── */
+#experiment-info {
+  font-size: 0.82rem;
+  color: #88ccff;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+/* ── INLINE RULES ───────────────────────────────────────────────────── */
+#rules-inline {
+  width: 100%;
+  max-width: 320px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #ddd;
+}
+
+#rules-inline strong:first-child {
+  display: block;
+  color: #4fc;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+#rules-inline ol {
+  padding-left: 18px;
+}
+
+#rules-inline li {
+  margin-bottom: 3px;
+}
+
+/* ── TEST SECTION (radio group) ─────────────────────────────────────── */
+#test-section {
+  display: none;           /* hidden by default */
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #1a1a2a;
+  border: 1px solid #334;
+  border-radius: 12px;
+  padding: 12px 20px;
+  width: 100%;
+  max-width: 320px;
+}
+
+#test-section.visible {
+  display: flex;
+}
+
+.test-section-label {
+  font-size: 0.82rem;
+  color: #88aacc;
+}
+
+.radio-group {
+  display: flex;
+  gap: 24px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-label input[type="radio"] {
+  accent-color: #27ae60;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ── STATUS TEXT ────────────────────────────────────────────────────── */
+.status-text {
+  font-size: 0.88rem;
+  color: #88ccff;
+  text-align: center;
+  min-height: 1.3em;
+}
+
+.status-text.hidden {
+  visibility: hidden;
+}
+
+/* ── BUTTONS ───────────────────────────────────────────────────────── */
+.btn {
+  display: block;
+  width: 250px;
+  padding: 15px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: #2c2c2c;
+  color: #fff;
+  transition: background 0.15s, transform 0.08s;
+  letter-spacing: 0.02em;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background: #27ae60;
+}
+
+.btn-secondary {
+  background: #2e4070;
+}
+
+/* ── RANKING SCREEN ────────────────────────────────────────────────── */
+#ranking-screen {
+  background: #0e0e0e;
+  color: #fff;
+}
+
+.screen-content {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 4px;
+}
+
+#ranking-screen h2 {
+  font-size: 1.7rem;
+  text-align: center;
+  color: #4fc;
+}
+
+.ranking-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1c1c1c;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  gap: 8px;
+}
+
+.ranking-row.current-run {
+  background: #112a1c;
+  border: 2px solid #27ae60;
+}
+
+.ranking-row.ellipsis {
+  justify-content: center;
+  font-size: 1.5rem;
+  background: transparent;
+  letter-spacing: 4px;
+}
+
+.rank {
+  font-weight: bold;
+  font-size: 1.2rem;
+  width: 44px;
+  flex-shrink: 0;
+}
+
+.run-meta {
+  flex: 1;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #aaa;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-text {
+  font-weight: bold;
+  color: #4fc;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.no-runs-text {
+  color: #666;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ── GAME SCREEN ───────────────────────────────────────────────────── */
+#game-screen {
+  padding: 0;
+  overflow: hidden;
+}
+
+#game-area {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+#game-hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 6px 22px;
+  border-radius: 24px;
+  z-index: 100;
+  font-size: 1.1rem;
+  font-weight: bold;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#countdown-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  pointer-events: none;
+}
+
+#countdown-overlay[hidden] {
+  display: none;
+}
+
+/* ── TARGETS (moles / bombs) ───────────────────────────────────────── */
+.target {
+  position: absolute;
+  object-fit: cover;
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 10;
+  border-radius: 8px;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.06s;
+}
+
+.target:active {
+  transform: scale(0.88);
+}
+
+/* Default-theme click animation: shrink to nothing in 300 ms */
+@keyframes shrink-out {
+  from { transform: scale(1);   opacity: 1; }
+  to   { transform: scale(0);   opacity: 0; }
+}
+
+.target.shrink-out {
+  animation: shrink-out 0.3s ease-in forwards;
+  pointer-events: none;
+}
